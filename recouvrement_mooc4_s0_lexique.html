@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexique du module — MOOC 4 Procédures collectives</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 4 · Procédures collectives <span>/</span> Lexique</div><h1>Lexique du module</h1><p class="sous">Les mots que vous entendrez tous les jours</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>Les mots des procédures collectives</h2><div class="carte"><dl class="lex"><dt>Procédure collective</dt><dd>Procédure ouverte par le tribunal quand une entreprise ou un professionnel est en difficulté. Elle gèle la situation et règle le sort de tous les créanciers ensemble.</dd><dt>Cessation des paiements</dt><dd>Impossibilité de faire face au passif exigible avec l'actif disponible. C'est le critère qui sépare la sauvegarde du redressement et de la liquidation.</dd><dt>Sauvegarde</dt><dd>Procédure préventive, demandée par l'entreprise elle-même avant toute cessation des paiements, pour se réorganiser sous la protection du tribunal.</dd><dt>Redressement judiciaire (RJ)</dt><dd>L'entreprise est en cessation des paiements, mais son redressement paraît possible. Après une période d'observation, le tribunal arrête un plan ou prononce la liquidation.</dd><dt>Liquidation judiciaire (LJ)</dt><dd>Le redressement est impossible : l'activité s'arrête, les actifs sont vendus et le produit est réparti entre les créanciers, dans l'ordre fixé par la loi.</dd><dt>Jugement d'ouverture</dt><dd>Décision du tribunal qui ouvre la procédure. Il arrête les poursuites individuelles et interdit au débiteur de payer les dettes antérieures.</dd><dt>BODACC</dt><dd>Bulletin officiel des annonces civiles et commerciales. Le jugement d'ouverture y est publié : c'est cette publication qui fait courir les délais du créancier.</dd><dt>Période d'observation</dt><dd>En sauvegarde et en redressement : phase d'analyse de six mois, renouvelable, à l'issue de laquelle le tribunal arrête un plan ou prononce la liquidation.</dd><dt>Mandataire judiciaire</dt><dd>Représente les créanciers. C'est à lui que l'on adresse la déclaration de créance ; il vérifie les créances déclarées.</dd><dt>Administrateur judiciaire</dt><dd>Assiste ou surveille le dirigeant pendant l'observation. Il décide de la poursuite des contrats en cours et reçoit les demandes de revendication ou de restitution.</dd><dt>Liquidateur</dt><dd>En liquidation : vend les actifs, répartit le produit, reçoit les déclarations et les demandes portant sur le véhicule. Il délivre le CIR.</dd><dt>Juge-commissaire</dt><dd>Juge chargé de veiller au déroulement de la procédure. Il tranche les contestations de créance, les revendications refusées et les demandes de relevé de forclusion.</dd><dt>Déclaration de créance</dt><dd>Acte par lequel le créancier fait connaître ce qui lui est dû, dans les deux mois de la publication au BODACC, au mandataire judiciaire ou au liquidateur.</dd><dt>Forclusion</dt><dd>Sanction de la déclaration tardive : la créance n'est pas éteinte, mais elle devient inopposable à la procédure. Le créancier est exclu des répartitions et du plan.</dd><dt>Relevé de forclusion</dt><dd>Recours exceptionnel, par requête au juge-commissaire, dans les six mois de la publication au BODACC. Il faut prouver que le retard n'est pas de son fait, ou que le débiteur a omis la créance.</dd><dt>Contrat en cours</dt><dd>Contrat conclu avant le jugement, non résilié à cette date. L'administrateur — le liquidateur en liquidation — décide s'il est poursuivi. Une mise en demeure lui laisse un mois pour répondre ; à défaut, le contrat est résilié de plein droit.</dd><dt>Revendication</dt><dd>Démarche du propriétaire dont le contrat n'est pas publié pour faire reconnaître son droit sur le véhicule : dans les trois mois de la publication au BODACC, faute de quoi le véhicule reste dans l'actif.</dd><dt>Demande de restitution</dt><dd>Démarche du propriétaire dont le contrat est publié : il est dispensé de revendiquer et demande la restitution du véhicule, sans délai de trois mois, tant que la procédure n'est pas clôturée.</dd><dt>Créance chirographaire / privilégiée</dt><dd>Une créance privilégiée (salaires, créances fiscales et sociales…) passe en priorité ; une créance chirographaire, sans garantie, vient ensuite — souvent il ne reste rien.</dd><dt>Frais de gardiennage</dt><dd>Coût de stationnement et de garde du véhicule récupéré et pas encore vendu. Chaque jour d'attente les alourdit.</dd><dt>PV de détournement</dt><dd>Nom donné chez Concilian au procès-verbal du commissaire de justice constatant que le véhicule est introuvable. Avec la plainte pour abus de confiance, c'est le réflexe face à un véhicule détourné — procédure collective ou non.</dd><dt>CIR — certificat d'irrécouvrabilité</dt><dd>Document délivré par le liquidateur attestant que le créancier ne récupérera rien. Il permet de passer la créance en perte et de sortir le dossier.</dd></dl></div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
